@@ -1,0 +1,403 @@
+/* 직장인 돈 계산기 — 연봉 실수령액 · 퇴직금 · 실업급여 (2026.12) */
+:root{
+  --bg:#f5f4ef;
+  --surface:#ffffff;
+  --ink:#132019;
+  --ink-2:#47554f;
+  --ink-3:#8a938d;
+  --line:#e3e6e1;
+  --line-2:#eef0ec;
+  --brand:#12463a;
+  --brand-2:#1a6350;
+  --brand-soft:#e6f1ec;
+  --accent:#bf8a2b;
+  --accent-soft:#fbf1dd;
+  --good:#186a4e;
+  --good-soft:#e7f4ee;
+  --warn:#a33a2a;
+  --warn-soft:#fbeae6;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 12px 32px -18px rgba(16,24,40,.28);
+  --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --num:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Noto Sans KR",sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  font-size:16px;line-height:1.65;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+h1,h2,h3,h4{margin:0;line-height:1.25;letter-spacing:-.03em;font-weight:800}
+p{margin:0}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.skip-link{position:absolute;left:-9999px;top:0;background:#fff;padding:12px 16px;z-index:100;border-radius:0 0 8px 0}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid #8ab6a8;outline-offset:2px;border-radius:6px}
+
+/* ── header ───────────────────────────────────────────── */
+.site-head{
+  position:sticky;top:0;z-index:50;background:rgba(245,244,239,.88);
+  backdrop-filter:blur(14px);border-bottom:1px solid rgba(19,32,25,.07);
+}
+.head-in{display:flex;align-items:center;gap:24px;height:66px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--brand);color:#f4d79a}
+.brand-text{font-size:17px}
+.head-badge{
+  font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);
+  border:1px solid #d3e4dc;padding:5px 10px;border-radius:999px;white-space:nowrap;margin-left:auto;
+}
+.head-cta{
+  font-size:13px;font-weight:800;color:#fff;background:var(--brand);text-decoration:none;
+  padding:9px 15px;border-radius:10px;white-space:nowrap;
+}
+.head-cta:hover{background:var(--brand-2)}
+
+/* tab bar */
+.tabbar{position:sticky;top:66px;z-index:40;background:rgba(245,244,239,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabbar-in{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.tabbar-in::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;font-size:13.5px;font-weight:700;color:var(--ink-2);text-decoration:none;
+  padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;white-space:nowrap;
+}
+.tab:hover{border-color:#c5d3cb;color:var(--ink)}
+.tab.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ── hero ─────────────────────────────────────────────── */
+.hero{padding:58px 0 34px;position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:-32% -12% auto auto;width:660px;height:660px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(191,138,43,.15),transparent 62%);pointer-events:none;
+}
+.hero-in{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#8a6216;
+  background:var(--accent-soft);padding:7px 12px;border-radius:999px;margin-bottom:20px;letter-spacing:0;
+}
+.hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.16;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:var(--brand);white-space:nowrap}
+.hero h1 .hl{position:relative;display:inline-block}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:7px;background:#f2d69a;z-index:-1;border-radius:4px}
+.hero-lead{margin-top:20px;max-width:38em;color:var(--ink-2);font-size:16.5px;line-height:1.78}
+.hero-lead strong{color:var(--ink);font-weight:800}
+.hero-cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font:inherit;font-weight:700;text-decoration:none;border-radius:12px;border:1px solid transparent;
+  padding:14px 22px;cursor:pointer;transition:transform .12s ease,background .15s ease,box-shadow .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 20px -12px rgba(18,70,58,.7)}
+.btn-primary:hover{background:var(--brand-2)}
+.btn-ghost{background:#fff;border-color:#d5dbd6;color:var(--ink)}
+.btn-ghost:hover{border-color:#b9c4bd;background:#fcfcfa}
+.btn-sm{padding:11px 18px;font-size:14px;border-radius:10px}
+.btn-text{background:transparent;color:var(--ink-2);border:0;padding:11px 8px}
+.btn-text:hover{color:var(--ink)}
+.hero-facts{display:flex;gap:30px;list-style:none;margin:34px 0 0;padding:0;flex-wrap:wrap}
+.hero-facts li{font-size:13px;color:var(--ink-3);font-weight:600}
+.hero-facts span{display:block;font-size:21px;color:var(--ink);font-weight:800;letter-spacing:-.03em}
+
+/* 급여명세서 모형 (hero) */
+.slip{
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 24px 20px;
+  box-shadow:0 40px 70px -46px rgba(18,70,58,.55);position:relative;
+}
+.slip::before{
+  content:"";position:absolute;left:24px;right:24px;top:66px;border-top:2px dashed var(--line);
+}
+.slip-head{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:14px}
+.slip-head b{font-size:14.5px;letter-spacing:-.02em}
+.slip-head span{font-size:11.5px;font-weight:700;color:var(--ink-3)}
+.slip-rows{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.slip-rows li{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink-2)}
+.slip-rows li b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700}
+.slip-rows li.minus b{color:var(--warn);font-weight:700}
+.slip-rows li.minus span::before{content:"− ";color:var(--warn);font-weight:800}
+.slip-net{
+  margin-top:16px;padding-top:16px;border-top:2px solid var(--ink);display:flex;
+  align-items:baseline;justify-content:space-between;gap:10px;
+}
+.slip-net span{font-size:13px;font-weight:800;color:var(--brand)}
+.slip-net b{font-size:30px;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.slip-net b small{font-size:14px;font-weight:700;color:var(--ink-3);margin-left:3px;letter-spacing:0}
+.slip-note{margin-top:10px;font-size:11.5px;color:var(--ink-3);letter-spacing:0}
+input.js-amount{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* ad */
+.ad-wrap{margin:26px auto;min-height:92px;overflow:hidden}
+.ad-wrap .adsbygoogle{display:block;width:100%;min-height:92px;max-width:100%}
+.ad-note{font-size:10.5px;color:var(--ink-3);text-align:center;margin-bottom:4px;letter-spacing:.04em}
+
+/* ── sections ─────────────────────────────────────────── */
+.tool,.section{padding:62px 0;scroll-margin-top:120px}
+.tool.alt,.section.alt{background:#fff;border-block:1px solid var(--line-2)}
+.sec-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:30px}
+.sec-num{
+  font-size:12px;font-weight:800;color:#8a6216;background:var(--accent-soft);
+  border-radius:8px;padding:6px 9px;letter-spacing:.06em;margin-top:6px;
+}
+.sec-head h2{font-size:clamp(23px,2.9vw,31px);letter-spacing:-.04em}
+.h2-sub{font-size:13px;font-weight:700;color:var(--brand);background:var(--brand-soft);vertical-align:middle;padding:4px 9px;border-radius:999px;margin-left:8px;letter-spacing:0}
+.sec-head p{margin-top:8px;color:var(--ink-2);font-size:15.5px;max-width:46em}
+
+/* layout */
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.form-card{padding:28px}
+.result-card{padding:28px;position:sticky;top:132px}
+
+/* form */
+.field{display:block;margin-bottom:20px;border:0;padding:0;min-width:0}
+.field:last-child{margin-bottom:0}
+.field > label,.field > legend{display:block;font-size:13.5px;font-weight:700;margin-bottom:8px;letter-spacing:0}
+.opt{font-weight:600;color:var(--ink-3);font-size:11.5px;margin-left:4px;border:1px solid var(--line);border-radius:99px;padding:1px 6px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hint{margin-top:7px;font-size:12.5px;color:var(--ink-3);line-height:1.55}
+.hint b{color:var(--ink-2)}
+input[type=date],input[type=number],input[type=text],select{
+  width:100%;font:inherit;font-size:15px;font-weight:600;color:var(--ink);
+  background:#fbfbfa;border:1px solid #d8ded9;border-radius:11px;padding:12px 13px;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+input:hover,select:hover{border-color:#c1cbc4}
+input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(18,70,58,.12);background:#fff;outline:none}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2347554f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.input-suffix{position:relative;display:flex;align-items:center}
+.input-suffix input{padding-right:56px;font-variant-numeric:tabular-nums}
+.input-suffix > span{position:absolute;right:14px;font-size:13px;font-weight:700;color:var(--ink-3);pointer-events:none}
+.chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chip{
+  font:inherit;font-size:13px;font-weight:700;color:var(--ink-2);background:#fff;
+  border:1px solid #dbe1dc;border-radius:99px;padding:6px 13px;cursor:pointer;transition:all .14s;
+}
+.chip:hover{border-color:#b7c3bb;color:var(--ink)}
+.chip.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* segmented */
+.seg{display:grid;gap:8px}
+.seg-2{grid-template-columns:repeat(2,1fr)}
+.seg-3{grid-template-columns:repeat(3,1fr)}
+.seg-4{grid-template-columns:repeat(4,1fr)}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{
+  display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;
+  padding:8px 6px;border:1px solid #dbe1dc;border-radius:11px;background:#fbfbfa;
+  font-size:13.5px;font-weight:700;color:var(--ink-2);transition:all .14s;line-height:1.3;
+}
+.seg label:hover span{border-color:#b7c3bb;color:var(--ink)}
+.seg input:focus-visible + span{outline:3px solid #8ab6a8;outline-offset:2px}
+.seg input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px -12px rgba(18,70,58,.9)}
+
+/* stepper */
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper input{text-align:center;font-size:18px;font-weight:800;max-width:96px}
+.step-btn{width:44px;height:46px;border-radius:11px;border:1px solid #d8ded9;background:#fbfbfa;font-size:20px;font-weight:700;color:var(--ink-2);cursor:pointer;line-height:1}
+.step-btn:hover{background:#fff;border-color:#b7c3bb;color:var(--ink)}
+
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#fbfbfa}
+.check input{margin-top:3px;accent-color:var(--brand);width:17px;height:17px}
+.check:has(input:checked){border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.check-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 20px}
+.check-inline{background:#f8faf7;margin:-4px 0 20px}
+.check-inline span{font-size:13.5px;font-weight:600}
+.form-actions{display:flex;align-items:center;gap:8px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line-2)}
+.copy-note{font-size:12.5px;color:var(--good);margin-top:8px;min-height:1em}
+
+/* result: payslip */
+.res-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:2px dashed var(--line)}
+.res-head h3{font-size:15px;letter-spacing:-.02em}
+.res-head p{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.res-badge{font-size:11.5px;font-weight:800;color:var(--brand);background:var(--brand-soft);border:1px solid #d3e4dc;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.net-box{text-align:center;padding:22px 0 18px}
+.net-label{font-size:12.5px;font-weight:800;color:var(--ink-3);letter-spacing:.04em}
+.net-amount{font-size:clamp(38px,5.4vw,50px);font-weight:800;letter-spacing:-.055em;line-height:1.05;margin-top:4px;font-variant-numeric:tabular-nums}
+.net-amount small{font-size:18px;font-weight:700;color:var(--ink-3);margin-left:4px;letter-spacing:0}
+.net-year{margin-top:8px;font-size:13.5px;color:var(--ink-2);font-weight:600}
+.net-year b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.ded-list{list-style:none;margin:0;padding:0}
+.ded-list li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:13.8px;color:var(--ink-2)}
+.ded-list li:last-child{border-bottom:0}
+.ded-list li small{font-size:11.5px;color:var(--ink-3);margin-left:5px;font-weight:600}
+.ded-list li b{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ded-list li.sum{border-top:1px solid var(--line);border-bottom:0;margin-top:4px;padding-top:12px;font-weight:800;color:var(--ink)}
+.ded-list li.sum b{color:var(--warn)}
+.ded-rate{margin-top:16px;background:#f8faf7;border:1px solid var(--line-2);border-radius:13px;padding:14px 16px}
+.ded-rate .bar{margin-top:8px}
+.ded-rate-row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-2);font-weight:700}
+.ded-rate-note{font-size:11.5px;color:var(--ink-3);margin-top:7px;line-height:1.5}
+.bar{height:8px;background:#eef0ec;border-radius:99px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:99px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.bar i.warm{background:var(--accent)}
+.bar i.cool{background:#4c8f7f}
+.bar.big{height:10px}
+.fine{margin-top:16px;font-size:12px;color:var(--ink-3);line-height:1.6}
+.advice{margin-top:20px;background:#f8faf7;border:1px solid var(--line-2);border-radius:14px;padding:16px 18px}
+.advice h4{font-size:13.5px;letter-spacing:0;margin-bottom:9px}
+.advice ul{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+.advice li{font-size:13px;color:var(--ink-2);padding-left:18px;position:relative;line-height:1.55}
+.advice li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:800}
+
+/* 공제 내역 미니 표 (퇴직금 결과) */
+.mini-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.mini-table caption{caption-side:top;text-align:left;font-size:12px;color:var(--ink-3);padding-bottom:8px}
+.mini-table th,.mini-table td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line-2);font-variant-numeric:tabular-nums}
+.mini-table th:first-child{text-align:left;font-weight:600;color:var(--ink-2)}
+.mini-table td:last-child{font-weight:800;color:var(--ink)}
+.mini-table tbody tr:last-child th,.mini-table tbody tr:last-child td{border-bottom:0}
+.mini-table tr.is-total th,.mini-table tr.is-total td{border-top:1px solid var(--line);font-weight:800;color:var(--ink);padding-top:11px}
+
+/* 실업급여 */
+.unemp-highlight{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.unemp-highlight div{background:#f8faf7;border:1px solid var(--line-2);border-radius:12px;padding:12px 14px}
+.unemp-highlight span{display:block;font-size:11.5px;color:var(--ink-3);font-weight:700}
+.unemp-highlight b{display:block;font-size:17px;font-weight:800;margin-top:3px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.tag.lower{background:#fdf0e6;color:#93561b;border:1px solid #f0dcc4}
+.tag.upper{background:#eaf1fd;color:#2b4f8a;border:1px solid #d3e0f5}
+.tag.mid{background:var(--good-soft);color:var(--good);border:1px solid #c9e5d8}
+
+/* 탭(퇴직금/실업급여) */
+.switch{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-bottom:22px;flex-wrap:wrap}
+.switch button{
+  font:inherit;font-size:13.5px;font-weight:800;color:var(--ink-2);background:transparent;border:0;
+  border-radius:999px;padding:9px 18px;cursor:pointer;
+}
+.switch button[aria-selected=true]{background:var(--brand);color:#fff}
+
+/* 비교표 */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff}
+/* 모서리 반경에 걸려 caption 첫 글자가 잘리지 않게 안쪽 여백을 둔다 */
+.table-scroll > table caption{padding-left:16px;padding-right:16px}
+.compare{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+.compare caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--ink-3);padding:14px 16px 10px;line-height:1.6}
+.compare thead th{
+  position:sticky;top:0;background:#f7f9f6;font-size:11.5px;color:var(--ink-3);font-weight:800;
+  padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.compare thead th:first-child{text-align:left}
+.compare tbody th,.compare tbody td{padding:11px 12px;border-bottom:1px solid var(--line-2);text-align:right;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.compare tbody th{text-align:left;font-weight:800;color:var(--ink)}
+.compare tbody tr:last-child th,.compare tbody tr:last-child td{border-bottom:0}
+.compare tbody tr:hover{background:#fafcf9}
+.compare td b{color:var(--ink);font-weight:800}
+.compare .muted{color:var(--ink-3)}
+.compare-legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:12px;color:var(--ink-3);margin-top:12px}
+.compare-legend b{color:var(--ink-2)}
+.cmp-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+
+.scroll-hint{display:none;font-size:12px;font-weight:700;color:var(--ink-3);margin-top:10px;text-align:center}
+
+/* 팁 카드 */
+.tip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tip-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+.tip-badge{font-size:11.5px;font-weight:800;color:#8a6216;background:var(--accent-soft);border-radius:999px;padding:3px 9px;letter-spacing:0}
+.tip-card h3{font-size:17px;margin:11px 0 9px;letter-spacing:-.035em}
+.tip-card p{font-size:13.8px;color:var(--ink-2);line-height:1.72}
+.tip-card strong{color:var(--ink);box-shadow:inset 0 -7px 0 #f3e6c8}
+.tip-card .tip-src{margin-top:12px;font-size:11.5px;color:var(--ink-3);border-top:1px dashed var(--line);padding-top:10px;line-height:1.5}
+
+/* 요율 표 */
+.rate-table{width:100%;border-collapse:collapse;font-size:14px}
+.rate-table caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--ink-3);padding-bottom:10px}
+.rate-table thead th{font-size:11.5px;color:var(--ink-3);font-weight:800;text-align:right;padding:0 10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rate-table thead th:first-child{text-align:left}
+.rate-table tbody th,.rate-table tbody td{padding:12px 10px;border-bottom:1px solid var(--line-2);text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:600}
+.rate-table tbody th{text-align:left;font-weight:800;color:var(--ink)}
+.rate-table tbody th small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:2px}
+.rate-table tbody td b{color:var(--ink);font-weight:800}
+.rate-table tbody tr:last-child th,.rate-table tbody tr:last-child td{border-bottom:0}
+.rate-note{list-style:none;margin:20px 0 0;padding:16px 18px;background:#f8faf7;border:1px solid var(--line-2);border-radius:14px;display:grid;gap:8px}
+.rate-note li{font-size:12px;color:var(--ink-3);line-height:1.6;padding-left:12px;position:relative}
+.rate-note li::before{content:"·";position:absolute;left:0;color:var(--accent);font-weight:800}
+
+/* FAQ */
+.faq-list{display:grid;gap:10px;max-width:920px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:19px 22px;font-size:15.5px;font-weight:700;
+  display:flex;justify-content:space-between;gap:16px;align-items:center;letter-spacing:-.02em;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-icon{position:relative;flex:0 0 22px;height:22px;border-radius:50%;background:var(--brand-soft);transition:transform .2s}
+.faq-icon::before,.faq-icon::after{content:"";position:absolute;background:var(--brand);border-radius:2px;left:6px;right:6px;top:10px;height:2px}
+.faq-icon::after{transform:rotate(90deg);transition:opacity .2s}
+.faq-item[open] .faq-icon::after{opacity:0}
+.faq-item[open] summary{color:var(--brand)}
+.faq-body{padding:0 22px 20px;font-size:14.5px;color:var(--ink-2);line-height:1.78;max-width:62em}
+.faq-body strong{color:var(--ink)}
+.faq-body a{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* footer */
+.site-foot{background:#0d2a22;color:#b6c8c0;padding:46px 0 38px;margin-top:20px}
+.foot-in{display:grid;gap:16px}
+.foot-brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;font-size:16px}
+.foot-brand .brand-mark{background:#175a49;color:#f4d79a}
+.foot-note{font-size:13px;line-height:1.7;max-width:62em}
+.foot-sources{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px}
+.foot-sources li{color:#8ea79d}
+.foot-sources span{color:#6d8579;margin-left:4px}
+.foot-copy{font-size:12px;color:#6d8579;border-top:1px solid rgba(255,255,255,.09);padding-top:16px;margin-top:8px}
+.foot-legal{font-size:12px;margin-top:6px}
+.foot-legal a{color:#9fb5ab;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:1px}
+.foot-legal a:hover{color:#f4d79a;border-bottom-color:#f4d79a}
+.foot-legal a:focus-visible{outline:2px solid #f4d79a;outline-offset:2px;border-radius:3px}
+
+/* 반응형 */
+@media (max-width:980px){
+  .hero-in{grid-template-columns:1fr;gap:32px}
+  .slip{max-width:440px}
+  .tool-grid{grid-template-columns:1fr}
+  .result-card{position:static}
+  .tip-grid{grid-template-columns:1fr}
+  .cmp-pair{grid-template-columns:1fr}
+  .hero{padding:40px 0 26px}
+  .head-cta{display:none}
+}
+@media (max-width:640px){
+  .wrap{width:min(1120px,100% - 28px)}
+  .sec-head{display:block}
+  .sec-num{display:inline-block;margin:0 0 10px}
+  .h2-sub{display:inline-block;margin:8px 0 0;font-size:12px}
+  .sec-head h2{line-height:1.35}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{width:100%}
+  .form-card,.result-card{padding:20px}
+  .field-row,.check-row{grid-template-columns:1fr}
+  .seg-4{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:32px}
+  .slip{padding:20px}
+  .slip-net b{font-size:26px}
+  .hero-lead{font-size:15.5px}
+  .hero-facts{gap:20px}
+  .hero-facts span{font-size:18px}
+  .tool,.section{padding:42px 0}
+  .net-amount{font-size:36px}
+  .sec-head{gap:12px}
+  .sec-head p{font-size:14.5px}
+  .ad-wrap{min-height:80px}
+  .faq-item summary{padding:16px;font-size:14.5px}
+  .faq-body{padding:0 16px 16px;font-size:14px}
+  .unemp-highlight{grid-template-columns:1fr}
+  .switch button{padding:8px 13px;font-size:13px}
+  .tabbar{top:66px}
+  .scroll-hint{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  .site-head,.tabbar,.ad-wrap,.hero-cta,.form-actions,.site-foot{display:none}
+  body{background:#fff}
+  .card,.result-card{box-shadow:none;border-color:#ccc;break-inside:avoid}
+}

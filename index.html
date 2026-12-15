@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12463a">
+<title>연봉 실수령액 계산기·퇴직금·실업급여 계산 | 직장인 돈 계산기 2026</title>
+<meta name="description" content="2026년 4대보험 요율(국민연금 4.75%·건강보험 3.595%)과 근로소득 간이세액표 원문으로 월 실수령액을 계산합니다. 퇴직금(평균임금·퇴직소득세)과 실업급여(1일 66,048~68,100원, 소정급여일수)까지 한 페이지에서. 회원가입·로그인 없이 무료.">
+<meta name="keywords" content="연봉 실수령액 계산기, 월급 실수령액, 2026 4대보험 요율, 퇴직금 계산기, 퇴직소득세, 실업급여 계산기, 구직급여, 간이세액표, 식대 비과세, 퇴사 후 건강보험">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://salary.1yeol.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="직장인 돈 계산기">
+<meta property="og:title" content="내 월급, 세금 떼고 진짜 얼마일까? — 실수령액·퇴직금·실업급여 계산">
+<meta property="og:description" content="2026년 요율과 간이세액표 원문으로 세후 월급을 계산하고, 퇴직금과 실업급여까지 3분 안에 확인하세요.">
+<meta property="og:url" content="https://salary.1yeol.com/">
+<meta property="og:image" content="https://salary.1yeol.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="연봉 실수령액·퇴직금·실업급여 계산기 (2026)">
+<meta name="twitter:description" content="세후 월급부터 퇴직금, 실업급여까지 한 페이지에서 무료로 계산하세요.">
+<meta name="twitter:image" content="https://salary.1yeol.com/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312463a'/%3E%3Cpath d='M20 44V20h9a7 7 0 0 1 0 14h-9' fill='none' stroke='%23f4d79a' stroke-width='4.2' stroke-linecap='round'/%3E%3Cpath d='M35 44V26m0 0h6a6 6 0 0 1 0 12h-6' fill='none' stroke='%23f4d79a' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261215">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3132562341790872" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://salary.1yeol.com/#app",
+      "name": "직장인 돈 계산기 — 연봉 실수령액·퇴직금·실업급여 계산기",
+      "url": "https://salary.1yeol.com/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "description": "2026년 4대보험 요율과 근로소득 간이세액표(소득세법 시행령 별표 2, 2026.2.27 개정) 원문으로 월 실수령액을 계산하고, 근로자퇴직급여 보장법의 평균임금·퇴직소득세와 고용보험법의 구직급여(상한 68,100원·하한 66,048원, 소정급여일수 120~270일)를 함께 계산하는 무료 웹 계산기입니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "연봉·월급 실수령액 계산 (국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%, 고용보험 0.9%, 근로소득 간이세액표, 지방소득세)",
+        "비과세 식대 20만원·배우자·부양가족·20세 이하 자녀 수 반영",
+        "퇴직금 계산 (1일 평균임금 × 30일 × 재직일수/365)과 퇴직소득세(근속연수공제·환산급여공제·연분연승)",
+        "실업급여(구직급여) 1일 수급액과 소정급여일수·총 예상 수령액 계산",
+        "연봉별 실수령액 비교표와 2026년 요율·공제 기준표"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://salary.1yeol.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년 4대보험 요율은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 국민연금은 9.5%로 2025년 9%에서 0.5%p 올랐고, 근로자와 회사가 각각 4.75%를 부담합니다. 건강보험은 7.19%(근로자 3.595%), 장기요양보험은 보수의 0.9448%(건강보험료의 13.14%)로 절반씩 부담합니다. 고용보험 실업급여는 1.8%(근로자 0.9%)이고, 고용안정·직업능력개발 보험료는 사업주만 부담합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "연봉 5,000만원이면 월 실수령액이 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "비과세 식대 20만원을 포함한 연봉 5,000만원(과세 월급여 396만 6,667원), 부양가족 1명(본인) 기준으로 국민연금 188,385원, 건강보험 142,601원, 장기요양 18,737원, 고용보험 35,700원, 소득세 190,620원, 지방소득세 19,062원이 공제되어 월 실수령액은 357만 1,562원입니다. 부양가족·자녀 수에 따라 소득세가 달라집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)입니다. 1일 평균임금은 퇴직일 이전 3개월에 지급된 임금총액을 그 기간의 총일수(89~92일)로 나눈 금액이고, 여기에 연간 상여금과 연차수당은 각각 12분의 3을 더합니다. 계산된 평균임금이 통상임금보다 낮으면 통상임금을 기준으로 합니다. 계속근로 1년 미만이면 법정 퇴직금은 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직소득세는 왜 일반 소득세보다 적나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "퇴직소득세는 근속연수공제와 환산급여공제를 차감한 뒤, 연분연승법으로 계산하기 때문입니다. 퇴직금에서 근속연수공제를 빼고, 남은 금액을 근속연수로 나눠 12개월을 곱한 '환산급여'에 세율을 적용한 다음, 다시 12로 나누고 근속연수를 곱합니다. 근속이 길수록 1년치 환산급여가 작아져 낮은 세율 구간을 적용받습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 실업급여는 하루 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 1월 1일 이후 이직자는 1일 구직급여가 최소 66,048원, 최대 68,100원입니다. 퇴직 전 평균임금의 60%를 기준으로 하되 기초일액 상한 113,500원이 적용되고, 하한액은 최저임금 10,320원 × 1일 소정근로시간 8시간 × 80%로 정해집니다. 수급 기간은 이직 당시 나이와 고용보험 가입기간에 따라 120일에서 270일까지입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "실업급여를 받으면 건강보험료는 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "퇴직하면 직장가입자에서 지역가입자로 바뀌어 건강보험료를 직접 내야 합니다. 퇴직 전 18개월간 직장가입자 자격을 통산 1년 이상 유지했다면, 지역보험료를 처음 고지받은 납부기한에서 2개월이 지나기 전에 국민건강보험공단에 임의계속가입을 신청해 최대 36개월 동안 퇴직 전 보수월액 기준으로 보험료를 낼 수 있습니다. 실업급여는 비과세 소득이라 소득세도 붙지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "이 계산 결과를 급여명세서와 똑같이 볼 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "소득세는 국세청 고시 근로소득 간이세액표(2026년 2월 27일 개정, 3월 1일 시행)의 공제대상가족 수별 세액을 그대로 적용하므로 급여명세서와 거의 같게 나옵니다. 다만 회사가 정산하는 실제 금액은 비과세 항목, 부양가족 등록 상태, 상여 지급 시기, 연말정산 결과에 따라 수천 원에서 수만 원 차이가 날 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 정보가 서버로 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 연봉·급여·입사일 등 입력값은 브라우저 안에서만 계산되고 어디에도 전송·저장되지 않습니다. 새로고침하면 입력값은 사라집니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="직장인 돈 계산기 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 19V5h5a5 5 0 0 1 0 10H7"/><path d="M13.5 19v-8h3a4 4 0 0 1 0 8h-3"/></svg>
+      </span>
+      <span class="brand-text">직장인 돈 계산기</span>
+    </a>
+    <span class="head-badge" title="요율·세법 기준일">2026.12 기준</span>
+    <a class="head-cta" href="#net">실수령액 계산하기</a>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="계산기 바로가기">
+  <div class="wrap tabbar-in">
+    <a class="tab is-on" href="#net">01 실수령액</a>
+    <a class="tab" href="#leave">02 퇴직금·실업급여</a>
+    <a class="tab" href="#table">03 연봉별 비교</a>
+    <a class="tab" href="#tips">04 절세·건보료</a>
+    <a class="tab" href="#rates">05 2026 요율</a>
+    <a class="tab" href="#faq">06 FAQ</a>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">실수령액 · 퇴직금 · 실업급여, 따로 찾지 마세요</p>
+        <h1>세금 떼고<br><span class="hl"><em>진짜 월급</em></span>은 얼마일까?</h1>
+        <p class="hero-lead">
+          연봉만 넣으면 <strong>4대보험과 소득세</strong>를 항목별로 떼어
+          <strong>월 실수령액</strong>을 보여 드립니다. 퇴직금과 퇴직소득세,
+          실업급여 <strong>1일 66,048~68,100원</strong>과 받는 날짜까지 한 페이지에서 확인하세요.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#net">내 실수령액 계산하기</a>
+          <a class="btn btn-ghost" href="#leave">퇴직금·실업급여 보기</a>
+        </div>
+        <ul class="hero-facts">
+          <li><span>2026</span>4대보험 요율 반영</li>
+          <li><span>간이세액표</span>원문 세액 그대로</li>
+          <li><span>0원</span>회원가입·이용료</li>
+        </ul>
+      </div>
+      <div class="slip" aria-hidden="true">
+        <div class="slip-head"><b>2026년 12월 급여명세서</b><span>연봉 5,000만원 예시</span></div>
+        <ul class="slip-rows">
+          <li><span>월 급여(세전)</span><b>4,166,667원</b></li>
+          <li><span>과세 대상 <small>(식대 20만 제외)</small></span><b>3,966,667원</b></li>
+          <li class="minus"><span>국민연금 4.75%</span><b>188,385원</b></li>
+          <li class="minus"><span>건강·장기요양</span><b>161,338원</b></li>
+          <li class="minus"><span>고용보험 0.9%</span><b>35,700원</b></li>
+          <li class="minus"><span>소득세·지방소득세</span><b>209,682원</b></li>
+        </ul>
+        <div class="slip-net"><span>실수령액</span><b>3,571,562<small>원</small></b></div>
+        <p class="slip-note">부양가족 1명 · 식대 20만원 비과세 기준</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 실수령액 -->
+  <section id="net" class="tool">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <div>
+          <h2>연봉·월급 실수령액 계산기 <span class="h2-sub">2026 간이세액표</span></h2>
+          <p>연봉과 부양가족만 알면 됩니다. 회사가 매달 떼는 4대보험·소득세를 항목별로 보여 드리고, 세후 월급이 얼마인지 바로 계산합니다.</p>
+        </div>
+      </div>
+
+      <div class="tool-grid">
+        <form class="card form-card" id="net-form" autocomplete="off">
+          <fieldset class="field">
+            <legend>입력 기준</legend>
+            <div class="seg seg-2" role="radiogroup" aria-label="연봉 또는 월급">
+              <label><input type="radio" name="mode" value="annual" checked><span>연봉으로 계산</span></label>
+              <label><input type="radio" name="mode" value="monthly"><span>월급으로 계산</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="amount" id="amount-label">세전 연봉</label>
+            <div class="input-suffix">
+              <input type="text" id="amount" class="js-amount" value="50,000,000" inputmode="numeric" autocomplete="off">
+              <span>원</span>
+            </div>
+            <div class="chips" aria-label="금액 빠른 선택" id="amount-chips"></div>
+            <p class="hint" id="amount-hint">월 4,166,667원 · 연봉에 식대 같은 비과세 항목이 포함돼 있다면 아래에 적어 주세요.</p>
+          </div>
+
+          <div class="field">
+            <label for="nontax">월 비과세액 <span class="opt">식대 등</span></label>
+            <div class="input-suffix">
+              <input type="text" id="nontax" class="js-amount" value="200,000" inputmode="numeric" autocomplete="off">
+              <span>원</span>
+            </div>
+            <p class="hint">식대는 월 <b>20만원까지</b> 비과세입니다(소득세법 제12조). 연봉에 식대가 포함되지 않았다면 0으로 두세요.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>배우자</legend>
+            <div class="seg seg-2" role="radiogroup" aria-label="배우자 유무">
+              <label><input type="radio" name="spouse" value="0" checked><span>없음 (미혼·독신)</span></label>
+              <label><input type="radio" name="spouse" value="1"><span>있음 (기본공제 대상)</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="dependents">부양가족 수 <span class="opt">본인·배우자 제외</span></label>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-step="-1" aria-label="부양가족 수 줄이기">−</button>
+              <input type="number" id="dependents" value="0" min="0" max="8" inputmode="numeric">
+              <button type="button" class="step-btn" data-step="1" aria-label="부양가족 수 늘리기">+</button>
+            </div>
+            <p class="hint">20세 이하 자녀, 60세 이상 부모 등 기본공제 대상입니다. 본인과 배우자는 자동으로 1명씩 셉니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="children">그중 20세 이하 자녀 수 <span class="opt">8세 이상</span></label>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-step="-1" aria-label="자녀 수 줄이기">−</button>
+              <input type="number" id="children" value="0" min="0" max="5" inputmode="numeric">
+              <button type="button" class="step-btn" data-step="1" aria-label="자녀 수 늘리기">+</button>
+            </div>
+            <p class="hint">자녀 1명당 월 20,830원(2명 45,830원)을 세액에서 빼 줍니다.</p>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="net-copy">결과 복사</button>
+            <button type="reset" class="btn btn-text btn-sm">초기화</button>
+          </div>
+          <p class="copy-note" id="net-copy-note" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="card result-card" aria-live="polite">
+          <div class="res-head">
+            <div>
+              <h3>세후 월 실수령액</h3>
+              <p id="res-sub">연봉 5,000만원 · 본인 1명</p>
+            </div>
+            <span class="res-badge" id="ded-badge">공제율 0%</span>
+          </div>
+
+          <div class="net-box">
+            <p class="net-label">매달 통장에 들어오는 금액</p>
+            <p class="net-amount"><span id="net-pay">0</span><small>원</small></p>
+            <p class="net-year">연 실수령액 <b id="net-year">0원</b> · 월 총급여 <b id="gross-month">0원</b></p>
+          </div>
+
+          <ul class="ded-list">
+            <li><span>국민연금 <small>4.75%</small></span><b id="ded-pension">-</b></li>
+            <li><span>건강보험 <small>3.595%</small></span><b id="ded-health">-</b></li>
+            <li><span>장기요양보험 <small>건강보험료의 13.14%</small></span><b id="ded-care">-</b></li>
+            <li><span>고용보험 <small>0.9%</small></span><b id="ded-emp">-</b></li>
+            <li><span>소득세 <small>간이세액표</small></span><b id="ded-income">-</b></li>
+            <li><span>지방소득세 <small>소득세의 10%</small></span><b id="ded-local">-</b></li>
+            <li class="sum"><span>공제 합계</span><b id="ded-total">-</b></li>
+          </ul>
+
+          <div class="ded-rate">
+            <div class="ded-rate-row"><span>월급에서 빠지는 비율</span><span id="ded-rate">0%</span></div>
+            <div class="bar big"><i id="ded-bar" class="warm" style="--w:0%"></i></div>
+            <p class="ded-rate-note" id="ded-note">과세 대상 월급여 기준으로 4대보험과 세금을 계산합니다. 비과세액은 공제 대상이 아닙니다.</p>
+          </div>
+
+          <div class="advice">
+            <h4>이 숫자를 볼 때 같이 확인하세요</h4>
+            <ul id="net-advice"></ul>
+          </div>
+
+          <p class="fine">소득세는 국세청 고시 근로소득 간이세액표(2026.2.27 개정·2026.3.1 시행)의 공제대상가족 수별 세액을 그대로 적용합니다. 실제 급여명세서는 부양가족 등록 상태·비과세 항목에 따라 수천 원 차이가 날 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="광고">
+      <p class="ad-note">ADVERTISEMENT</p>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="7750130838" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <!-- 02 퇴직금·실업급여 -->
+  <section id="leave" class="tool alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <div>
+          <h2>퇴직금·실업급여 계산기 <span class="h2-sub">퇴사 준비</span></h2>
+          <p>퇴직금은 평균임금으로, 세금은 근속연수로 줄어듭니다. 실업급여는 평균임금의 60%에 상·하한을 적용해 계산합니다.</p>
+        </div>
+      </div>
+
+      <div class="switch" role="tablist" aria-label="계산 종류">
+        <button type="button" role="tab" id="tab-sev" aria-selected="true" aria-controls="panel-sev">퇴직금·퇴직소득세</button>
+        <button type="button" role="tab" id="tab-ue" aria-selected="false" aria-controls="panel-ue">실업급여(구직급여)</button>
+      </div>
+
+      <!-- 퇴직금 -->
+      <div id="panel-sev" role="tabpanel" aria-labelledby="tab-sev">
+        <div class="tool-grid">
+          <form class="card form-card" id="sev-form" autocomplete="off">
+            <div class="field-row">
+              <div class="field">
+                <label for="join">입사일</label>
+                <input type="date" id="join" value="2016-03-02" min="1970-01-01">
+              </div>
+              <div class="field">
+                <label for="leave-date">퇴사일 <span class="opt">마지막 근무일 다음 날</span></label>
+                <input type="date" id="leave-date" value="2026-12-31" min="1970-01-02">
+              </div>
+            </div>
+            <p class="hint" id="sev-period-hint">재직일수를 계산합니다.</p>
+
+            <div class="field">
+              <label for="sev-pay3">최근 3개월 급여 총액 <span class="opt">세전</span></label>
+              <div class="input-suffix">
+                <input type="text" id="sev-pay3" class="js-amount" value="12,600,000" inputmode="numeric" autocomplete="off">
+                <span>원</span>
+              </div>
+              <div class="chips" aria-label="급여 빠른 선택">
+                <button type="button" class="chip" data-sev-month="3000000">월 300만</button>
+                <button type="button" class="chip is-on" data-sev-month="4200000">월 420만</button>
+                <button type="button" class="chip" data-sev-month="6000000">월 600만</button>
+              </div>
+              <p class="hint">기본급과 각종 수당을 더한 3개월치입니다. 세전 금액으로 적어 주세요.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="sev-bonus">연간 상여금 총액 <span class="opt">선택</span></label>
+                <div class="input-suffix">
+                  <input type="text" id="sev-bonus" class="js-amount" value="4,000,000" inputmode="numeric" autocomplete="off">
+                  <span>원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="sev-al">연차수당 <span class="opt">전년도 지급분</span></label>
+                <div class="input-suffix">
+                  <input type="text" id="sev-al" class="js-amount" value="0" inputmode="numeric" autocomplete="off">
+                  <span>원</span>
+                </div>
+              </div>
+            </div>
+            <p class="hint">상여금과 연차수당은 각각 <b>12분의 3</b>만 평균임금에 들어갑니다(고용노동부 행정해석).</p>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="sev-copy">결과 복사</button>
+              <button type="reset" class="btn btn-text btn-sm">초기화</button>
+            </div>
+            <p class="copy-note" id="sev-copy-note" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="card result-card" aria-live="polite">
+            <div class="res-head">
+              <div>
+                <h3>예상 퇴직금</h3>
+                <p id="sev-sub">재직일수와 평균임금을 계산합니다</p>
+              </div>
+              <span class="res-badge" id="sev-years-badge">-</span>
+            </div>
+
+            <div class="net-box">
+              <p class="net-label">세전 퇴직금</p>
+              <p class="net-amount"><span id="sev-total">0</span><small>원</small></p>
+              <p class="net-year">1일 평균임금 <b id="sev-avg">0원</b> × 30일 × <b id="sev-days">0</b>/365</p>
+            </div>
+
+            <table class="mini-table">
+              <caption>퇴직소득세 계산 과정 (2013.1.1 이후 근속분 기준)</caption>
+              <tbody>
+                <tr><th scope="row">퇴직소득금액</th><td id="sev-income">-</td></tr>
+                <tr><th scope="row">근속연수공제</th><td id="sev-ded1">-</td></tr>
+                <tr><th scope="row">환산급여</th><td id="sev-conv">-</td></tr>
+                <tr><th scope="row">환산급여공제</th><td id="sev-ded2">-</td></tr>
+                <tr><th scope="row">과세표준</th><td id="sev-taxbase">-</td></tr>
+              </tbody>
+            </table>
+
+            <ul class="ded-list" style="margin-top:14px">
+              <li><span>퇴직소득세</span><b id="sev-tax2">-</b></li>
+              <li><span>지방소득세 <small>10%</small></span><b id="sev-local">-</b></li>
+              <li class="sum"><span>차인지급액 (세후)</span><b id="sev-net">-</b></li>
+            </ul>
+
+            <div class="advice">
+              <h4>퇴직금을 받을 때</h4>
+              <ul id="sev-advice"></ul>
+            </div>
+
+            <p class="fine">근로자퇴직급여 보장법 제8조·근로기준법 제2조 기준입니다. 통상임금이 평균임금보다 높으면 통상임금으로 계산해야 하며, IRP로 옮겨 연금으로 받으면 퇴직소득세를 30~50% 감면받을 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 실업급여 -->
+      <div id="panel-ue" role="tabpanel" aria-labelledby="tab-ue" hidden>
+        <div class="tool-grid">
+          <form class="card form-card" id="ue-form" autocomplete="off">
+            <div class="field">
+              <label for="ue-leave">퇴사일 <span class="opt">이직일</span></label>
+              <input type="date" id="ue-leave" value="2026-12-31" min="2015-01-01">
+              <p class="hint">퇴사일이 속한 해의 상·하한액과 최저임금을 씁니다(2026년 이직자 기준).</p>
+            </div>
+            <fieldset class="field">
+              <legend>퇴사 당시 나이</legend>
+              <div class="seg seg-2" role="radiogroup" aria-label="퇴사 당시 나이">
+                <label><input type="radio" name="ue-age" value="0" checked><span>50세 미만</span></label>
+                <label><input type="radio" name="ue-age" value="1"><span>50세 이상 · 장애인</span></label>
+              </div>
+              <p class="hint">나이에 따라 받는 날짜가 달라집니다(120~270일).</p>
+            </fieldset>
+
+            <div class="field">
+              <label>고용보험 가입기간 <span class="opt">이직일까지 합산</span></label>
+              <div class="field-row">
+                <div class="input-suffix">
+                  <input type="number" id="ue-years" value="4" min="0" max="40" step="1" inputmode="numeric" aria-label="가입기간 년">
+                  <span>년</span>
+                </div>
+                <div class="input-suffix">
+                  <input type="number" id="ue-months" value="6" min="0" max="11" step="1" inputmode="numeric" aria-label="가입기간 개월">
+                  <span>개월</span>
+                </div>
+              </div>
+              <p class="hint">여러 회사의 가입기간을 합칠 수 있습니다. 1년 미만이면 원칙적으로 수급 자격이 없습니다.</p>
+            </div>
+
+            <div class="field">
+              <label for="ue-pay3">퇴직 전 3개월 급여 총액 <span class="opt">세전</span></label>
+              <div class="input-suffix">
+                <input type="text" id="ue-pay3" class="js-amount" value="12,600,000" inputmode="numeric" autocomplete="off">
+                <span>원</span>
+              </div>
+              <p class="hint">평균임금의 60%가 1일 구직급여의 기준이 됩니다.</p>
+            </div>
+
+            <div class="field">
+              <label for="ue-hours">1일 소정근로시간</label>
+              <div class="input-suffix">
+                <input type="number" id="ue-hours" value="8" min="1" max="8" step="1" inputmode="numeric">
+                <span>시간</span>
+              </div>
+              <p class="hint">하한액을 정할 때만 씁니다. 풀타임이면 8시간 그대로 두세요.</p>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="ue-copy">결과 복사</button>
+              <button type="reset" class="btn btn-text btn-sm">초기화</button>
+            </div>
+            <p class="copy-note" id="ue-copy-note" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="card result-card" aria-live="polite">
+            <div class="res-head">
+              <div>
+                <h3>1일 구직급여액</h3>
+                <p id="ue-sub">평균임금의 60%, 상·하한 적용</p>
+              </div>
+              <span class="res-badge" id="ue-tag">-</span>
+            </div>
+
+            <div class="net-box">
+              <p class="net-label">하루에 받는 금액</p>
+              <p class="net-amount"><span id="ue-daily">0</span><small>원</small></p>
+              <p class="net-year">기초일액 <b id="ue-base">0원</b> · 30일 환산 <b id="ue-month">0원</b></p>
+            </div>
+
+            <div class="unemp-highlight">
+              <div><span>소정급여일수</span><b id="ue-days">-</b></div>
+              <div><span>총 예상 수급액</span><b id="ue-total">-</b></div>
+            </div>
+
+            <table class="mini-table">
+              <caption>2026년 이직자 기준 상·하한액</caption>
+              <tbody>
+                <tr><th scope="row">1일 상한액</th><td>68,100원</td></tr>
+                <tr><th scope="row">1일 하한액 (8시간)</th><td>66,048원</td></tr>
+                <tr><th scope="row">기초일액 상한</th><td>113,500원</td></tr>
+                <tr><th scope="row">2026년 최저임금</th><td>시급 10,320원</td></tr>
+              </tbody>
+            </table>
+
+            <div class="advice">
+              <h4>신청 전에 확인하세요</h4>
+              <ul id="ue-advice"></ul>
+            </div>
+
+            <p class="fine">고용보험법 제45조·제46조·별표 1, 고용보험법 시행령 제68조 기준입니다. 실제 수급 자격과 금액은 이직 사유와 임금 자료를 고용센터가 확인해 정합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="광고">
+      <p class="ad-note">ADVERTISEMENT</p>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="7750130838" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <!-- 03 연봉별 비교 -->
+  <section id="table" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <div>
+          <h2>연봉별 실수령액 비교표 <span class="h2-sub">2026년</span></h2>
+          <p>같은 연봉이라도 부양가족이 많을수록 소득세가 줄어 실수령액이 늘어납니다. 아래 표는 비과세 식대 20만원을 포함한 연봉 기준입니다.</p>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="compare" id="compare-table">
+          <caption>2026년 4대보험 요율·근로소득 간이세액표 기준 · 단위: 원(월)</caption>
+          <thead>
+            <tr>
+              <th scope="col">연봉</th>
+              <th scope="col">월 실수령<br>1인 가구</th>
+              <th scope="col">공제율</th>
+              <th scope="col">월 실수령<br>4인 가구</th>
+              <th scope="col">공제율</th>
+              <th scope="col">4인 가구<br>연 실수령</th>
+            </tr>
+          </thead>
+          <tbody id="compare-body">
+            <tr><td colspan="6" class="muted">계산 중…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">← 표를 좌우로 밀어서 보세요 →</p>
+      <p class="compare-legend">
+        <span><b>1인 가구</b> 본인 1명 (부양가족·배우자 없음)</span>
+        <span><b>4인 가구</b> 본인+배우자+자녀 2명 (20세 이하 자녀 2명)</span>
+        <span><b>공제율</b> 4대보험+소득세 합계 ÷ 월 총급여</span>
+      </p>
+      <p class="fine">식대 20만원 비과세를 반영했고, 상여·성과급은 포함하지 않았습니다. 회사마다 비과세 항목과 상여 지급 방식이 달라 실제 금액은 조금 다를 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- 04 절세·건보료 팁 -->
+  <section id="tips" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <div>
+          <h2>월급·퇴직금을 지키는 6가지 <span class="h2-sub">절세·건강보험</span></h2>
+          <p>계산기에 반영되지 않는, 그러나 실제로 통장 잔고를 바꾸는 항목들입니다. 모두 공식 기준으로 확인한 내용입니다.</p>
+        </div>
+      </div>
+      <div class="tip-grid">
+        <article class="tip-card">
+          <span class="tip-badge">매달</span>
+          <h3>식대 20만원은 비과세</h3>
+          <p>회사가 별도로 식사를 제공하지 않으면 월 20만원까지 식대가 비과세입니다. 연봉 5,000만원 기준 <strong>소득세·4대보험에서 연 60만원 이상</strong> 차이가 납니다. 급여명세서에 식대 항목이 있는지 확인해 보세요.</p>
+          <p class="tip-src">근거: 소득세법 제12조 제3호 러목 · 국세청</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-badge">연말정산</span>
+          <h3>연금저축·IRP 900만원</h3>
+          <p>연금저축 600만원, IRP를 합치면 연 900만원까지 세액공제됩니다. 총급여 5,500만원 이하면 16.5%, 초과면 13.2%를 돌려받으니 <strong>최대 148만 5,000원</strong>입니다. 납입만 해도 그해 세금이 줄어듭니다.</p>
+          <p class="tip-src">근거: 소득세법 제59조의3 · 국세청 연말정산 안내</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-badge">퇴직</span>
+          <h3>퇴직금은 IRP로 받으면 세금이 줄어요</h3>
+          <p>퇴직금을 IRP에 넣고 연금으로 나눠 받으면 퇴직소득세가 <strong>30~50%</strong> 줄어듭니다(연금 수령 1~10년 30%, 11~20년 40%, 20년 초과 50%). 목돈이 급하지 않다면 일시금보다 유리합니다.</p>
+          <p class="tip-src">근거: 소득세법 제129조 제1항 제5호의3</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-badge">퇴사 후</span>
+          <h3>건강보험료, 임의계속가입으로 묶어두기</h3>
+          <p>퇴직하면 지역가입자로 바뀌어 보험료가 오를 수 있습니다. 퇴직 전 18개월간 직장가입자 1년 이상이면, <strong>지역보험료 첫 고지 납부기한 +2개월</strong> 안에 신청해 최대 36개월 동안 퇴직 전 보수월액 기준으로 낼 수 있습니다.</p>
+          <p class="tip-src">근거: 국민건강보험법 제110조 · 국민건강보험공단</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-badge">실업급여</span>
+          <h3>실업급여는 세금이 없어요</h3>
+          <p>구직급여는 비과세 소득이라 소득세·지방소득세가 붙지 않고, 건강보험료 산정 소득에도 들어가지 않습니다. 계산기에 나온 금액이 <strong>그대로 통장에 들어온다</strong>고 보면 됩니다.</p>
+          <p class="tip-src">근거: 소득세법 제12조 · 고용보험법</p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-badge">연말정산</span>
+          <h3>부모님·자녀는 '등록'해야 빠집니다</h3>
+          <p>부양가족 공제는 회사에 <strong>소득·세액공제 신고서</strong>로 제출해야 적용됩니다. 20세 이하 자녀는 자녀세액공제까지 붙으니, 결혼·출산·이사가 있었다면 국세청 홈택스 '미리보기'에서 빠진 항목이 없는지 확인하세요.</p>
+          <p class="tip-src">근거: 소득세법 제50조·제59조의2 · 국세청 연말정산</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 2026 요율 -->
+  <section id="rates" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <div>
+          <h2>2026년 요율·공제 기준 한눈에 <span class="h2-sub">출처·기준일</span></h2>
+          <p>계산기에 들어간 숫자와 근거입니다. 2026년에 달라진 것은 국민연금 인상(9% → 9.5%)과 건강보험료율(7.09% → 7.19%), 실업급여 상한 인상입니다.</p>
+        </div>
+      </div>
+
+      <div class="cmp-pair">
+        <div class="table-scroll">
+          <table class="rate-table">
+            <caption>4대보험 근로자 부담분 (2026년)</caption>
+            <thead>
+              <tr><th scope="col">보험</th><th scope="col">전체 요율</th><th scope="col">근로자</th><th scope="col">사업주</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">국민연금<small>2025년 9% → 2026년 9.5%</small></th><td>9.5%</td><td><b>4.75%</b></td><td>4.75%</td></tr>
+              <tr><th scope="row">건강보험<small>2025년 7.09% → 2026년 7.19%</small></th><td>7.19%</td><td><b>3.595%</b></td><td>3.595%</td></tr>
+              <tr><th scope="row">장기요양<small>건강보험료의 13.14%</small></th><td>0.9448%</td><td><b>절반</b></td><td>절반</td></tr>
+              <tr><th scope="row">고용보험(실업급여)<small>고용안정·직능은 사업주만</small></th><td>1.8%</td><td><b>0.9%</b></td><td>0.9%+0.25~0.85%</td></tr>
+              <tr><th scope="row">산재보험<small>업종별</small></th><td>업종별</td><td><b>없음</b></td><td>전액</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-scroll">
+          <table class="rate-table">
+            <caption>소득세·퇴직소득 기준 (2026년)</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">근거</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">근로소득 간이세액표</th><td>2026.3.1 시행</td><td>소득세법 시행령 별표 2</td></tr>
+              <tr><th scope="row">기본세율</th><td>6~45% (8단계)</td><td>소득세법 제55조</td></tr>
+              <tr><th scope="row">근속연수공제</th><td>100만~연 300만원</td><td>소득세법 제48조</td></tr>
+              <tr><th scope="row">환산급여공제</th><td>최대 1억 5,170만원</td><td>소득세법 제48조</td></tr>
+              <tr><th scope="row">지방소득세</th><td>소득세의 10%</td><td>지방세법 제103조의3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <ul class="rate-note">
+        <li>국민연금 기준소득월액은 2026.7.1~2027.6.30 하한 41만원, 상한 659만원입니다. 월급이 상한을 넘어도 연금보험료는 659만원 × 4.75%인 313,025원까지만 냅니다.</li>
+        <li>건강보험료는 보수월액 기준이며 2026년 월 보험료 상한은 9,183,480원, 하한은 20,160원입니다.</li>
+        <li>실업급여는 2026.1.1 이후 이직자 기준으로 1일 상한 68,100원(기초일액 상한 113,500원), 하한 66,048원(최저임금 10,320원 × 8시간 × 80%)입니다.</li>
+        <li>요율·세법은 매년 바뀝니다. 이 페이지는 2026년 12월 15일 기준이며, 다음 개정이 있으면 그 기준으로 다시 계산해야 합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06 FAQ -->
+  <section id="faq" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <div>
+          <h2>자주 묻는 질문</h2>
+          <p>계산하다 막히는 부분만 모았습니다.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>2026년 4대보험 요율은 얼마인가요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>2026년 국민연금은 <strong>9.5%</strong>로 2025년 9%에서 0.5%p 올랐고, 근로자와 회사가 각각 4.75%를 부담합니다. 건강보험은 7.19%(근로자 3.595%), 장기요양보험은 보수의 0.9448%(건강보험료의 13.14%)로 절반씩 부담합니다. 고용보험 실업급여는 1.8%(근로자 0.9%)이고, 고용안정·직업능력개발 보험료는 사업주만 냅니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>연봉 5,000만원이면 월 실수령액이 얼마인가요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>비과세 식대 20만원을 포함한 연봉 5,000만원(과세 월급여 396만 6,667원)에서 국민연금 188,385원, 건강보험 142,601원, 장기요양 18,737원, 고용보험 35,700원, 소득세 190,620원, 지방소득세 19,062원을 빼면 <strong>월 실수령액은 357만 1,562원</strong>입니다. 본인 1명 기준이고, 부양가족·자녀를 등록하면 소득세가 줄어 실수령액이 늘어납니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>퇴직금은 어떻게 계산하나요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p><strong>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</strong>입니다. 1일 평균임금은 퇴직일 이전 3개월에 지급된 임금총액을 그 기간의 총일수(89~92일)로 나눈 금액이고, 연간 상여금과 연차수당은 각각 12분의 3만 더합니다. 계산된 평균임금이 통상임금보다 낮으면 통상임금으로 계산합니다. 계속근로 1년 미만이면 법정 퇴직금은 없습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>퇴직소득세는 왜 일반 소득세보다 적나요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>근속연수공제와 환산급여공제를 차감한 뒤 <strong>연분연승법</strong>으로 계산하기 때문입니다. 퇴직금에서 근속연수공제를 빼고, 남은 금액을 근속연수로 나눠 12개월을 곱한 '환산급여'에 세율을 매긴 다음, 다시 12로 나누고 근속연수를 곱합니다. 근속이 길수록 1년치 환산급여가 작아져 낮은 세율 구간을 적용받습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>2026년 실업급여는 하루 얼마인가요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>2026년 1월 1일 이후 이직자는 1일 구직급여가 <strong>최소 66,048원, 최대 68,100원</strong>입니다. 퇴직 전 평균임금의 60%를 기준으로 하되 기초일액 상한 113,500원이 적용되고, 하한액은 최저임금 10,320원 × 1일 소정근로시간 8시간 × 80%로 정해집니다. 수급 기간은 이직 당시 나이와 고용보험 가입기간에 따라 120일에서 270일까지입니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>실업급여를 받으면 건강보험료는 어떻게 되나요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>퇴직하면 직장가입자에서 지역가입자로 바뀌어 건강보험료를 직접 내야 합니다. 퇴직 전 18개월간 직장가입자 자격을 통산 1년 이상 유지했다면, <strong>지역보험료를 처음 고지받은 납부기한에서 2개월이 지나기 전</strong>에 국민건강보험공단(1577-1000)에 임의계속가입을 신청해 최대 36개월 동안 퇴직 전 보수월액 기준으로 보험료를 낼 수 있습니다. 실업급여는 비과세 소득이라 소득세도 붙지 않습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>이 계산 결과를 급여명세서와 똑같이 볼 수 있나요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>소득세는 국세청 고시 근로소득 간이세액표(2026년 2월 27일 개정, 3월 1일 시행)의 공제대상가족 수별 세액을 그대로 적용하므로 급여명세서와 거의 같게 나옵니다. 다만 회사가 정산하는 실제 금액은 비과세 항목, 부양가족 등록 상태, 상여 지급 시기, 연말정산 결과에 따라 수천 원에서 수만 원 차이가 날 수 있습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>입력한 정보가 서버로 전송되나요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>아니요. 연봉·급여·입사일 등 입력값은 브라우저 안에서만 계산되고 어디에도 전송·저장되지 않습니다. 새로고침하면 입력값은 사라집니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="광고">
+      <p class="ad-note">ADVERTISEMENT</p>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="7750130838" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 19V5h5a5 5 0 0 1 0 10H7"/><path d="M13.5 19v-8h3a4 4 0 0 1 0 8h-3"/></svg>
+      </span>
+      직장인 돈 계산기
+    </div>
+    <p class="foot-note">공개된 법령·고시 기준표로 계산하는 참고 도구입니다. 실제 급여·퇴직금·수급액은 회사 규정과 고용센터 판단, 개인 공제 항목에 따라 달라질 수 있으며, 이 사이트는 세무·법률·노무 자문이 아닙니다.</p>
+    <ul class="foot-sources">
+      <li>소득세법 시행령 별표 2 근로소득 간이세액표 <span>개정 2026.2.27 · 시행 2026.3.1</span></li>
+      <li>국민연금법·국민건강보험법·고용보험법 요율 <span>2026.1.1 기준</span></li>
+      <li>근로자퇴직급여 보장법 제8조·근로기준법 제2조 <span>2026.12 기준</span></li>
+      <li>2026년 적용 최저임금 시급 10,320원 <span>고용노동부 고시</span></li>
+    </ul>
+    <p class="foot-copy">© 2026 직장인 돈 계산기 · 모든 계산은 브라우저에서 처리되며 입력값은 전송되지 않습니다.</p>
+    <p class="foot-legal"><a href="privacy">개인정보처리방침</a></p>
+  </div>
+</footer>
+
+<script src="data/withholding-2026.js?v=20261215" defer></script>
+<script src="app.js?v=20261215" defer></script>
+</body>
+</html>
