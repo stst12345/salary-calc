@@ -128,3 +128,7 @@ python3 scripts/build_withholding_table.py --check
 ## 변경 이력
 
 - 2026-12-15: 최초 제작. 실수령액·퇴직금·실업급여·연봉 비교표·절세 팁·2026 요율표·FAQ, 간이세액표 원문 수록.
+
+---
+
+배포: Cloudflare Pages · Git 자동배포(`main` 푸시 시 자동 반영, 빌드 명령 없음) · 2026-12-15 연결
